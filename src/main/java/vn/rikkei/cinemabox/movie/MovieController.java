@@ -24,6 +24,12 @@ public class MovieController {
         return movieService.getById(id);
     }
 
+    /** GET /api/movies/1/showtimes */
+    @GetMapping("/{id}/showtimes")
+    public List<MovieShowtimeResponse> getShowtimes(@PathVariable Long id) {
+        return movieService.getShowtimes(id);
+    }
+
     /** GET /api/movies  hoặc  GET /api/movies?genre=ACTION */
     @GetMapping
     public List<MovieResponse> list(@RequestParam(required = false) String genre) {
